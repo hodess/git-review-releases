@@ -1,0 +1,153 @@
+---
+---
+{%- assign v = site.version -%}
+{%- assign dl = "https://github.com/hodess/git-review-releases/releases/download/v" | append: v | append: "/git-review_" | append: v -%}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>git-review</title>
+  <meta name="description" content="Un client Git de bureau pour relire du code avec Claude : un fil de discussion par ligne, chacun avec sa propre session Claude.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="28" height="28">git-review</a>
+    <a class="top-link" href="#telecharger">Télécharger</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Relire du code avec Claude, ligne par ligne.</h1>
+        <p class="lede">git-review est un client Git de bureau. Tu commentes une ligne du diff comme dans une merge
+          request, et Claude répond dans ce fil, avec une session qui ne voit que ce sujet.</p>
+        <p class="hero-actions">
+          <a class="button" href="#telecharger">Télécharger la version {{ v }}</a>
+          <span class="hero-note">Linux x86_64, paquet .deb ou AppImage</span>
+        </p>
+      </div>
+
+      <figure class="diff" aria-label="Exemple : un fil de discussion attaché à une ligne d'un diff, où Claude propose une correction.">
+        <div class="diff-file"><span class="diff-path">src/billing/invoice.rs</span><span class="diff-stat"><span class="plus">+1</span> <span class="minus">−1</span></span></div>
+        <div class="diff-body" aria-hidden="true">
+          <div class="ln ctx"><span class="no">41</span><span class="mark"></span><code>pub fn total(&amp;self) -&gt; Money {</code></div>
+          <div class="ln del"><span class="no">42</span><span class="mark">−</span><code>    self.lines.iter().map(|l| l.price).sum()</code></div>
+          <div class="ln add commented"><span class="no">42</span><span class="mark">+</span><code>    self.lines.iter().map(|l| l.price * l.qty).sum()</code></div>
+
+          <div class="thread">
+            <div class="thread-head"><span class="thread-id">#42</span><span class="thread-state">Ouvert</span></div>
+            <div class="msg">
+              <p class="who">Toi</p>
+              <p>Une ligne avec une quantité à 0 reste dans la facture ?</p>
+            </div>
+            <div class="msg claude">
+              <p class="who">Claude <span class="model">sonnet, effort moyen</span></p>
+              <p>Oui : elle compte pour 0 mais reste affichée. Pour l'écarter :</p>
+              <pre class="fix"><span class="add">+ .filter(|l| l.qty &gt; 0)</span></pre>
+              <p class="fix-actions"><span class="fake-button primary">Appliquer</span><span class="fake-button">Refuser</span></p>
+            </div>
+          </div>
+
+          <div class="ln ctx"><span class="no">43</span><span class="mark"></span><code>}</code></div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="why">
+      <h2>Pourquoi</h2>
+      <p>Relire du code écrit par Claude se fait souvent en deux temps : on lit le diff dans un client Git, puis on décrit
+        ses retours dans un chat. On ne peut pas viser une ligne, et quand il y a plusieurs remarques, leurs contextes se
+        mélangent dans une seule conversation.</p>
+      <p>git-review remplace cette boucle par des fils de discussion attachés à une ligne, chacun avec son propre
+        contexte Claude.</p>
+    </section>
+
+    <section class="features">
+      <h2>Ce qu'il fait</h2>
+      <div class="feature-grid">
+        <article>
+          <h3>Un fil par remarque</h3>
+          <p>Le + d'une ligne du diff ouvre un fil, sur une ligne ou plusieurs. Chaque fil a sa session Claude, reprise à
+            chaque question : les sujets ne se mélangent pas.</p>
+        </article>
+        <article>
+          <h3>Claude propose, tu appliques</h3>
+          <p>Claude ne modifie jamais un fichier. Il propose un diff dans le fil ; Appliquer le pose dans ton worktree,
+            Refuser l'écarte.</p>
+        </article>
+        <article>
+          <h3>Code review et récap</h3>
+          <p>Claude relit la branche et ouvre un fil par problème, sur ses lignes. Le récap résume ce qui change, en
+            court, moyen ou long.</p>
+        </article>
+        <article>
+          <h3>Les commentaires de ta MR</h3>
+          <p>Sync MR importe les discussions d'une merge request GitLab ou d'une pull request GitHub en fils. L'app n'y
+            publie jamais rien.</p>
+        </article>
+        <article>
+          <h3>Ouvert à Claude Code</h3>
+          <p>Un serveur MCP local permet à toute session Claude Code de lire les fils et les décisions prises, et d'en
+            créer.</p>
+        </article>
+        <article>
+          <h3>Git au quotidien</h3>
+          <p>Worktrees, branches, stage, commit, pull, push, conflits et terminaux, dans la même fenêtre.</p>
+        </article>
+      </div>
+      <p class="not">Claude ne part jamais tout seul : chaque appel est un clic, avec le modèle et l'effort de ton choix,
+        sur ton abonnement Claude Code. git-review est un outil personnel et local, pas un outil d'équipe.</p>
+    </section>
+
+    <section class="download" id="telecharger">
+      <h2>Télécharger git-review {{ v }}</h2>
+      <p class="download-intro">Pour Linux x86_64. Les paquets sont construits sur Ubuntu 22.04 : ils tournent sur les
+        distributions de cette époque et plus récentes.</p>
+
+      <div class="download-grid">
+        <div class="option">
+          <h3>Ubuntu ou Debian : le paquet .deb</h3>
+          <p><a class="button" href="{{ dl }}_amd64.deb">Télécharger le .deb</a></p>
+          <p>Il installe l'app dans le menu et la commande <code>git-review</code> :</p>
+          <pre><code>sudo apt install ./git-review_{{ v }}_amd64.deb</code></pre>
+          <p>Pour passer à une nouvelle version, la même commande avec le nouveau .deb. Pour la retirer :
+            <code>sudo apt remove git-review</code>.</p>
+        </div>
+        <div class="option">
+          <h3>Ailleurs : l'AppImage</h3>
+          <p><a class="button secondary" href="{{ dl }}_amd64.AppImage">Télécharger l'AppImage</a></p>
+          <p>Elle se lance sans rien installer :</p>
+          <pre><code>chmod +x git-review_{{ v }}_amd64.AppImage
+./git-review_{{ v }}_amd64.AppImage</code></pre>
+          <p>Sur Ubuntu 24.04 et plus, elle a besoin de <code>libfuse2t64</code> (<code>libfuse2</code> sur les versions
+            plus anciennes).</p>
+        </div>
+      </div>
+
+      <div class="requirements">
+        <h3>Il faut aussi sur le poste</h3>
+        <ul>
+          <li><code>git</code> ;</li>
+          <li><code>claude</code> (Claude Code, connecté à ton compte), seulement pour que Claude réponde dans les fils :
+            la relecture, les commentaires et les actions Git marchent sans.</li>
+        </ul>
+        <p>Chaque fichier a son empreinte pour le vérifier (<a href="{{ dl }}_amd64.deb.sha256">.deb</a>,
+          <a href="{{ dl }}_amd64.AppImage.sha256">AppImage</a>), par exemple
+          <code>sha256sum -c git-review_{{ v }}_amd64.deb.sha256</code>.</p>
+        <p><a href="https://github.com/hodess/git-review-releases/releases">Toutes les versions</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <p>git-review {{ v }}. Le code source de l'app n'est pas public ; ce site et les versions publiées vivent dans
+      <a href="https://github.com/hodess/git-review-releases">hodess/git-review-releases</a>.</p>
+  </footer>
+</body>
+</html>
