@@ -1,6 +1,6 @@
 # Version shown on the site and used in its download links. The Release workflow of the git-review repository
 # rewrites this line each time it publishes a version here.
-version: 1.1.1
+version: 2.0.0
 
 exclude:
   - README.md
