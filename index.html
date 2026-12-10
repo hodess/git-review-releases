@@ -1,7 +1,9 @@
 ---
 ---
 {%- assign v = site.version -%}
-{%- assign dl = "https://github.com/hodess/git-review-releases/releases/download/v" | append: v | append: "/git-review_" | append: v -%}
+{%- comment -%} The links carry no version: releases/latest/download/ serves the files of the latest release. {%- endcomment -%}
+{%- assign dl = "https://github.com/hodess/git-review-releases/releases/latest/download/git-review" -%}
+{%- assign install = "curl -fsSL https://hodess.github.io/git-review-releases/install.sh | sh" -%}
 <!doctype html>
 <html lang="fr">
 <head>
@@ -28,7 +30,7 @@
         <p class="lede">git-review est un client Git de bureau. Tu commentes une ligne du diff comme dans une merge
           request, et Claude répond dans ce fil, avec une session qui ne voit que ce sujet.</p>
         <p class="hero-actions">
-          <a class="button" href="#telecharger">Télécharger la version {{ v }}</a>
+          <a class="button" href="#telecharger">Télécharger</a>
           <span class="hero-note">Linux x86_64, paquet .deb ou AppImage</span>
         </p>
       </div>
@@ -106,16 +108,26 @@
     </section>
 
     <section class="download" id="telecharger">
-      <h2>Télécharger git-review {{ v }}</h2>
+      <h2>Télécharger git-review</h2>
       <p class="download-intro">Pour Linux x86_64. Les paquets sont construits sur Ubuntu 22.04 : ils tournent sur les
         distributions de cette époque et plus récentes.</p>
+
+      <div class="oneliner">
+        <h3>En une commande</h3>
+        <p>Installe la dernière version, ou met à jour celle que tu as : le paquet .deb avec <code>apt</code>, sinon
+          l'AppImage dans <code>~/.local/bin</code>. Chaque fichier est vérifié avec son empreinte avant d'être
+          installé.</p>
+        <pre><code>{{ install }}</code></pre>
+        <p class="oneliner-note"><a href="install.sh">Lire le script avant de le lancer</a> · ou télécharge un paquet
+          ci-dessous.</p>
+      </div>
 
       <div class="download-grid">
         <div class="option">
           <h3>Ubuntu ou Debian : le paquet .deb</h3>
           <p><a class="button" href="{{ dl }}_amd64.deb">Télécharger le .deb</a></p>
           <p>Il installe l'app dans le menu et la commande <code>git-review</code> :</p>
-          <pre><code>sudo apt install ./git-review_{{ v }}_amd64.deb</code></pre>
+          <pre><code>sudo apt install ./git-review_amd64.deb</code></pre>
           <p>Pour passer à une nouvelle version, la même commande avec le nouveau .deb. Pour la retirer :
             <code>sudo apt remove git-review</code>.</p>
         </div>
@@ -123,8 +135,8 @@
           <h3>Ailleurs : l'AppImage</h3>
           <p><a class="button secondary" href="{{ dl }}_amd64.AppImage">Télécharger l'AppImage</a></p>
           <p>Elle se lance sans rien installer :</p>
-          <pre><code>chmod +x git-review_{{ v }}_amd64.AppImage
-./git-review_{{ v }}_amd64.AppImage</code></pre>
+          <pre><code>chmod +x git-review_amd64.AppImage
+./git-review_amd64.AppImage</code></pre>
           <p>Sur Ubuntu 24.04 et plus, elle a besoin de <code>libfuse2t64</code> (<code>libfuse2</code> sur les versions
             plus anciennes).</p>
         </div>
@@ -139,14 +151,15 @@
         </ul>
         <p>Chaque fichier a son empreinte pour le vérifier (<a href="{{ dl }}_amd64.deb.sha256">.deb</a>,
           <a href="{{ dl }}_amd64.AppImage.sha256">AppImage</a>), par exemple
-          <code>sha256sum -c git-review_{{ v }}_amd64.deb.sha256</code>.</p>
+          <code>sha256sum -c git-review_amd64.deb.sha256</code>.</p>
         <p><a href="https://github.com/hodess/git-review-releases/releases">Toutes les versions</a></p>
       </div>
     </section>
   </main>
 
   <footer class="bottom">
-    <p>git-review {{ v }}. Le code source de l'app n'est pas public ; ce site et les versions publiées vivent dans
+    <p>Version {{ v }} (<a href="https://github.com/hodess/git-review-releases/releases/tag/v{{ v }}">notes de
+      version</a>). Le code source de l'app n'est pas public ; ce site et les versions publiées vivent dans
       <a href="https://github.com/hodess/git-review-releases">hodess/git-review-releases</a>.</p>
   </footer>
 </body>

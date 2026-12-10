@@ -9,5 +9,9 @@ Le code source de git-review n'est pas public.
 ## Comment il est mis à jour
 
 Le workflow `Release` du dépôt de git-review publie chaque nouvelle version ici, puis passe la ligne `version:` de
-`_config.yml` à cette version. La page (`index.html`) s'en sert pour afficher la version et construire ses liens de
-téléchargement. Le reste du site se modifie à la main, dans ce dépôt.
+`_config.yml` à cette version, que la page (`index.html`) affiche en bas. Chaque version contient aussi ses paquets
+sans numéro (`git-review_amd64.deb`, `git-review_amd64.AppImage`) : les liens de la page et `install.sh` passent par
+`releases/latest/download/`, qui donne toujours la dernière version. Le reste du site se modifie à la main, dans ce
+dépôt.
+
+`install.sh` est le script de `curl -fsSL https://hodess.github.io/git-review-releases/install.sh | sh`.

@@ -1,5 +1,6 @@
-# Version shown on the site and used in its download links. The Release workflow of the git-review repository
-# rewrites this line each time it publishes a version here.
+# Version shown at the bottom of the site, with a link to its release notes. The download links do not use it: they go
+# to releases/latest/download/. The Release workflow of the git-review repository rewrites this line each time it
+# publishes a version here.
 version: 2.0.0
 
 exclude:

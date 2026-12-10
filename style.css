@@ -427,6 +427,37 @@ main > section,
   color: var(--muted);
 }
 
+/* The install in one command, above the two packages */
+.oneliner {
+  margin: 0 0 24px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+
+.oneliner h3 {
+  margin-bottom: 0.6rem;
+}
+
+.oneliner > p {
+  max-width: 68ch;
+  margin: 0 0 0.9rem;
+}
+
+.oneliner pre {
+  margin: 0 0 0.9rem;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  overflow-x: auto;
+}
+
+.oneliner-note {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
 .download-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
