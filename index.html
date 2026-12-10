@@ -18,10 +18,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="./"><img src="icon.svg" alt="" width="28" height="28">git-review</a>
-    <a class="top-link" href="#telecharger">Télécharger</a>
-  </header>
+  {% include header.html %}
 
   <main>
     <section class="hero">
@@ -157,10 +154,6 @@
     </section>
   </main>
 
-  <footer class="bottom">
-    <p>Version {{ v }} (<a href="https://github.com/hodess/git-review-releases/releases/tag/v{{ v }}">notes de
-      version</a>). Le code source de l'app n'est pas public ; ce site et les versions publiées vivent dans
-      <a href="https://github.com/hodess/git-review-releases">hodess/git-review-releases</a>.</p>
-  </footer>
+  {% include footer.html %}
 </body>
 </html>

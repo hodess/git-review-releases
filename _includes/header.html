@@ -1,0 +1,9 @@
+{%- comment -%} The header of every page. `page.nav` names the page shown, to mark its link. {%- endcomment -%}
+<header class="top">
+  <a class="brand" href="./"><img src="icon.svg" alt="" width="28" height="28">git-review</a>
+  <nav class="top-nav" aria-label="Pages du site">
+    <a href="documentation.html"{% if page.nav == "documentation" %} aria-current="page"{% endif %}>Documentation</a>
+    <a href="nouveautes.html"{% if page.nav == "nouveautes" %} aria-current="page"{% endif %}>Nouveautés</a>
+    <a class="top-cta" href="./#telecharger">Télécharger</a>
+  </nav>
+</header>

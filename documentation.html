@@ -1,0 +1,223 @@
+---
+nav: documentation
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation · git-review</title>
+  <meta name="description" content="Tout ce que fait git-review, par thème : relire un diff, les fils et Claude, la code review, les merge requests, Git, les worktrees, les labels, les paramètres.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  {% include header.html %}
+
+  <main>
+    <section class="page-head">
+      <h1>Documentation</h1>
+      <p>Tout ce que fait git-review, par thème. Les noms entre « guillemets » sont ceux des boutons et des menus de
+        l'app.</p>
+    </section>
+
+    <section class="page-body">
+      <nav class="toc" aria-label="Thèmes">
+        <span class="toc-label">Thèmes</span>
+        <a href="#relire">Relire un diff</a>
+        <a href="#fils">Les fils et Claude</a>
+        <a href="#organiser">Organiser ses fils</a>
+        <a href="#review">Code review et récap</a>
+        <a href="#mr">Merge requests</a>
+        <a href="#git">Git au quotidien</a>
+        <a href="#worktrees">Worktrees et onglets</a>
+        <a href="#labels">Labels et nettoyage</a>
+        <a href="#parametres">Paramètres</a>
+        <a href="#claude-code">Claude Code</a>
+        <a href="#raccourcis">Raccourcis</a>
+        <a href="#prerequis">Prérequis</a>
+      </nav>
+
+      <div class="topics">
+        <article class="topic" id="relire">
+          <h2>Relire un diff</h2>
+          <p>La barre latérale liste les worktrees et les branches ; tu choisis ce qui est comparé et tu avances fichier
+            par fichier.</p>
+          <ul>
+            <li>La liste des fichiers montre « Non stagés », « Stagés » et « Comparer » : toute la branche ou un commit,
+              avec la base de ton choix.</li>
+            <li>Le diff s'affiche « Unifié » ou « Côte à côte ».</li>
+            <li>« Vu » (<kbd>Alt+V</kbd>) coche un fichier ; il le reste tant que son contenu ne change pas.</li>
+            <li>« Stager » dans l'en-tête du diff stage le fichier et ouvre le suivant.</li>
+            <li><kbd>Ctrl+F</kbd> cherche dans le diff, <kbd>Ctrl+Shift+F</kbd> dans tous les fichiers modifiés.</li>
+            <li>« Ouvrir dans … » ouvre le fichier dans ton éditeur.</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="fils">
+          <h2>Les fils et Claude</h2>
+          <p>Un fil par remarque, posé sur des lignes. Claude y répond dans sa propre session et ne modifie rien sans ton
+            accord.</p>
+          <ul>
+            <li>Survole une ligne et clique sur « + » pour la commenter ; glisse le « + » pour en prendre plusieurs.</li>
+            <li>« + Nouveau fil » ouvre un fil général, sur toute la branche.</li>
+            <li>Le bouton du bas d'un fil : « Demander à Claude », « Envoyer à Claude » ou « Envoyer » ; sa flèche donne
+              l'autre choix.</li>
+            <li>La puce modèle · effort règle le modèle et l'effort pour un seul envoi.</li>
+            <li>Claude propose ses corrections en diff : « Voir en grand », puis « Appliquer » ou « Refuser ».</li>
+            <li>Le « ⋯ » d'un fil : « Rejeter », « Lier… », « Ouvrir dans … », « Réinitialiser la conversation ».</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="organiser">
+          <h2>Organiser ses fils</h2>
+          <p>Le panneau « Fils » regroupe les fils ouverts, résolus et rejetés de l'onglet, et agit sur plusieurs à la
+            fois.</p>
+          <ul>
+            <li>« Résoudre » et « Réouvrir » sont dans l'en-tête du fil ; <kbd>F8</kbd> et <kbd>Maj+F8</kbd> passent au
+              fil suivant ou précédent.</li>
+            <li>« Choisir des fils » : coche-les, puis « Résoudre », « Rejeter », « Lier », « Marquer comme vus » ou
+              « Supprimer ».</li>
+            <li>« Lier… » réunit des fils sous un fil commun ; Claude reçoit alors les fils liés.</li>
+            <li>« Agrandir » affiche un fil à la place du diff ; <kbd>Échap</kbd> le remet dans le panneau.</li>
+            <li>« Archiver » cache un message à Claude ; « Modifier » corrige un de tes messages.</li>
+            <li><kbd>Ctrl+Z</kbd> annule le dernier changement d'état d'un fil ou d'un label.</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="review">
+          <h2>Code review et récap</h2>
+          <p>Claude relit, à la demande, ce que « Comparer » montre : toute la branche ou un seul commit.</p>
+          <ul>
+            <li>« Code review » lance une relecture qui ouvre un fil par problème, sur ses lignes.</li>
+            <li>« Récap » résume les changements, en « Court », « Moyen » ou « Long » ; il est gardé.</li>
+            <li>« Proposer un message » écrit le message de commit à partir du diff stagé.</li>
+            <li>« Répondre à tout » demande à Claude de répondre à chaque fil ouvert qui l'attend.</li>
+            <li>Le panneau montre les tokens utilisés sur la branche et la part de tes limites sur 5 h et sur la
+              semaine.</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="mr">
+          <h2>Merge requests</h2>
+          <p>L'app lit les discussions de la merge request de la branche, et n'y publie jamais rien.</p>
+          <ul>
+            <li>« Sync MR » importe les discussions GitLab ou GitHub de la branche en fils.</li>
+            <li>Les filtres « Tous », « App » et « MR » trient les fils selon leur origine.</li>
+            <li>Une réponse dans un fil importé reste une note locale.</li>
+            <li>Un fil résolu sur la MR est résolu dans l'app au sync suivant.</li>
+            <li>« Suivies » : suis une branche ou une MR sans copie locale, et vois son état (brouillon, approuvée,
+              mergée…).</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="git">
+          <h2>Git au quotidien</h2>
+          <p>Les actions Git courantes, sans quitter la relecture.</p>
+          <ul>
+            <li>Stage et déstage par fichier ou par bloc, « Tout stager », « Tout déstager ».</li>
+            <li>« Commiter » (<kbd>Ctrl+Entrée</kbd>) ou « Modifier le dernier commit ».</li>
+            <li>« Fetch » (<kbd>Ctrl+Shift+R</kbd>), « Pull » et « Push » en haut de la barre latérale.</li>
+            <li>Une branche qui entrerait en conflit avec sa base est signalée ; « Seulement les conflits avec … » les
+              liste.</li>
+            <li>Pendant un merge ou un rebase : « Marquer résolu » sur chaque fichier, puis « Continuer ».</li>
+            <li>Un terminal dans le dossier de l'onglet (<kbd>Ctrl+`</kbd>) ; « Diviser » en met plusieurs côte à
+              côte.</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="worktrees">
+          <h2>Worktrees et onglets</h2>
+          <p>Chaque branche ou worktree s'ouvre dans son onglet, et les onglets se rangent par dépôt.</p>
+          <ul>
+            <li>« + Nouvelle branche » crée une branche, dans un nouveau worktree si tu veux.</li>
+            <li>Paramètres ▸ « Worktrees » : git, git gtr ou ta propre commande pour créer et retirer un worktree.</li>
+            <li>« Supprimer la branche » et « Retirer le worktree » vérifient d'abord qu'aucun commit ne sera perdu.</li>
+            <li>Les onglets d'un dépôt sont côte à côte, derrière une puce qui les replie ou les ferme.</li>
+            <li>Clic droit sur un onglet : « Verrouiller », « Fermer les autres », « Fermer à droite » ; glisse-le pour
+              le déplacer.</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="labels">
+          <h2>Labels et nettoyage</h2>
+          <p>Les labels rangent tes branches ; le nettoyage supprime celles qui ont fini leur vie.</p>
+          <ul>
+            <li>Clic droit sur une branche ▸ « Label », ou glisse-la sur un label ; « + Nouveau label… » en crée un.</li>
+            <li>Le menu d'un label supprime ses branches, retire leurs worktrees ou les déplace vers un autre label.</li>
+            <li>« Nettoyer » liste les branches mergées ou supprimées sur le remote ; les risquées sont décochées.</li>
+            <li>« Supprimer aussi sur origin » et « Pousser, puis supprimer » évitent de perdre du travail.</li>
+            <li>Les suppressions tournent en arrière-plan ; leur avancement est dans la barre du bas.</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="parametres">
+          <h2>Paramètres</h2>
+          <p>Les paramètres (<kbd>Ctrl+,</kbd>) sont rangés en groupes : Général, Claude, Git et Outils, avec une
+            recherche.</p>
+          <ul>
+            <li>« Général » : langue de l'app (français, anglais ou celle du système) et thème, importable en JSON.</li>
+            <li>« Claude » : modèle, effort, langue des réponses, réponses en parallèle, ton CLAUDE.md.</li>
+            <li>« Claude » encore : demander à Claude dès qu'un commentaire est publié, résoudre le fil quand tu
+              appliques sa correction.</li>
+            <li>« Relecture » : remettre « Vu » à zéro au stage ou au commit. Éditeur : Zed, VS Code, Cursor ou ta
+              commande.</li>
+            <li>« Raccourcis » : change ou désactive chaque raccourci ; « settings.json » s'exporte et s'importe.</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="claude-code">
+          <h2>Claude Code et le MCP de git-review</h2>
+          <p>L'app est aussi un serveur MCP : tes sessions Claude Code lisent et écrivent les mêmes fils.</p>
+          <ul>
+            <li>Paramètres ▸ « Claude Code » donne la commande à coller une fois pour le brancher.</li>
+            <li>Claude Code liste les fils d'une branche, en crée, y répond, les résout ou les rejette.</li>
+            <li>Dis « fil git-review #42 » : Claude Code retrouve le fil depuis n'importe quel dossier.</li>
+            <li>« Installer le skill » ajoute <code>/git-review-review</code>, une code review qui écrit chaque remarque
+              en fil dans l'app.</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="raccourcis">
+          <h2>Raccourcis par défaut</h2>
+          <p>Tous se changent dans Paramètres ▸ « Raccourcis ».</p>
+          <dl class="keys">
+            <dt><kbd>Ctrl+Tab</kbd> <kbd>Ctrl+Shift+Tab</kbd></dt><dd>Onglet suivant, précédent</dd>
+            <dt><kbd>Ctrl+W</kbd></dt><dd>Fermer l'onglet</dd>
+            <dt><kbd>F5</kbd></dt><dd>Rafraîchir l'onglet</dd>
+            <dt><kbd>Ctrl+B</kbd> <kbd>Ctrl+Alt+B</kbd></dt><dd>Barre latérale, panneau de droite</dd>
+            <dt><kbd>Ctrl+`</kbd> <kbd>Ctrl+Shift+`</kbd></dt><dd>Terminal, nouveau terminal</dd>
+            <dt><kbd>Ctrl+F</kbd> <kbd>Ctrl+Shift+F</kbd></dt><dd>Rechercher, rechercher dans les fichiers</dd>
+            <dt><kbd>F8</kbd> <kbd>Maj+F8</kbd></dt><dd>Fil suivant, précédent</dd>
+            <dt><kbd>Ctrl+Entrée</kbd></dt><dd>Envoyer dans un fil, commiter</dd>
+            <dt><kbd>Ctrl+Shift+R</kbd></dt><dd>Fetch</dd>
+            <dt><kbd>Alt+V</kbd></dt><dd>« Vu » sur le fichier affiché</dd>
+            <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Fichier précédent, suivant</dd>
+            <dt><kbd>Ctrl+Z</kbd></dt><dd>Annuler la dernière action</dd>
+            <dt><kbd>Ctrl+,</kbd></dt><dd>Paramètres</dd>
+            <dt><kbd>Échap</kbd></dt><dd>Fermer une fenêtre, un menu, la recherche</dd>
+          </dl>
+        </article>
+
+        <article class="topic" id="prerequis">
+          <h2>Prérequis</h2>
+          <p>Linux x86_64, avec le paquet .deb ou l'AppImage (<a href="./#telecharger">télécharger</a>).</p>
+          <ul>
+            <li><code>git</code> sur le poste.</li>
+            <li><code>claude</code> (Claude Code, connecté) pour les réponses de Claude, la code review, le récap et le
+              message de commit.</li>
+            <li><code>gh</code> et <code>glab</code>, connectés à ton compte, pour lire les merge requests GitHub et
+              GitLab.</li>
+            <li>Pour l'AppImage : <code>libfuse2t64</code> sur Ubuntu 24.04 et plus (<code>libfuse2</code> avant).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  {% include footer.html %}
+</body>
+</html>
