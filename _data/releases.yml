@@ -1,0 +1,62 @@
+# The versions shown on nouveautes.html, the newest first. A new version: add it at the top.
+# headline: one sentence that sums it up; changes: one short line each. A version without headline is a patch.
+- version: 3.0.0
+  date: 10 décembre 2026
+  headline: Des paramètres qu'on retrouve, des onglets rangés par dépôt et un seul bouton pour répondre dans un fil.
+  changes:
+    - Paramètres en groupes repliables, avec une recherche sur les sections et les réglages.
+    - "Onglets groupés par dépôt : une puce par dépôt pour les replier, les fermer, les déplacer."
+    - Un seul champ et un seul bouton en bas d'un fil, avec une puce modèle · effort.
+    - "« Choisir des fils » : résoudre, réouvrir, rejeter, lier ou supprimer plusieurs fils d'un coup."
+    - Chaque correction de Claude s'affiche sous son message ; les anciennes se replient.
+    - "Nettoyage : les branches risquées sont proposées décochées, les suppressions tournent en arrière-plan."
+    - "Nouveaux raccourcis : Fetch (<kbd>Ctrl+Shift+R</kbd>), fil suivant (<kbd>F8</kbd>), « Vu » (<kbd>Alt+V</kbd>), annuler (<kbd>Ctrl+Z</kbd>)."
+- version: 2.0.0
+  date: 1er décembre 2026
+  headline: L'app parle français ou anglais, se range par labels et se règle au clavier près.
+  changes:
+    - Interface en français ou en anglais, et thèmes clairs, sombres ou importés.
+    - "Labels de branches : tu ranges tes branches par couleur, par glisser-déposer."
+    - Fils liés sous un fil commun, et fils généraux sur toute la branche.
+    - Un fil à la fois dans le panneau, ou agrandi à la place du diff.
+    - Recherche dans le diff et le terminal (<kbd>Ctrl+F</kbd>) et dans les fichiers (<kbd>Ctrl+Shift+F</kbd>).
+    - Plusieurs terminaux par onglet, côte à côte.
+    - Raccourcis modifiables, worktrees avec git gtr ou ta commande, onglets verrouillables.
+- version: 1.1.1
+  date: 9 novembre 2026
+  changes:
+    - Un paquet .deb installable avec apt, en plus de l'AppImage.
+- version: 1.1.0
+  date: 9 novembre 2026
+  headline: Plus de contrôle sur ce que Claude lit et sur les corrections qu'il propose.
+  changes:
+    - Une langue de réponse que suivent tous les appels à Claude.
+    - Archiver un message, réinitialiser la conversation d'un fil, voir la taille du contexte.
+    - L'id du fil (#42) se copie pour le donner à Claude Code.
+    - Une correction proposée se lit fichier par fichier, ou en grand dans sa fenêtre.
+    - La marge du diff montre les lignes commentées, selon l'état de leurs fils.
+    - Retirer un worktree peut supprimer aussi la branche, en local et sur origin.
+- version: 1.0.0
+  date: 5 novembre 2026
+  headline: Claude à la demande, les merge requests et tout Git au quotidien dans la même fenêtre.
+  changes:
+    - "Code review par Claude : un fil par problème, posé sur ses lignes."
+    - Récap d'une branche ou d'un commit, et message de commit proposé par Claude.
+    - Discussions GitLab et GitHub importées en fils, sans rien publier sur la MR.
+    - Cases « Vu » par fichier, qui restent cochées tant que le fichier ne change pas.
+    - "Conflits : prévus avant le merge, résolus dans l'app pendant un merge ou un rebase."
+    - Un terminal dans le dossier de chaque onglet.
+    - Branches suivies, nettoyage des branches mergées, suppression sans perdre de commit.
+- version: 0.1.1
+  date: 4 novembre 2026
+  changes:
+    - L'AppImage est publiée à chaque version.
+- version: 0.1.0
+  date: 4 novembre 2026
+  headline: "La première version : tu commentes une ligne du diff et Claude répond dans le fil."
+  changes:
+    - Chaque branche ou dépôt dans son onglet, diff unifié ou côte à côte.
+    - Commentaire sur une ou plusieurs lignes ; le fil suit ses lignes quand le code bouge.
+    - Claude répond dans le fil, dans sa propre session, et propose une correction à appliquer.
+    - "Serveur MCP : tes sessions Claude Code lisent et écrivent les fils de l'app."
+    - Stage par fichier ou par bloc, commit, fetch, pull, push, branches et worktrees.

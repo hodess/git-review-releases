@@ -1,0 +1,61 @@
+---
+nav: nouveautes
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nouveautés · git-review</title>
+  <meta name="description" content="Ce qui change dans chaque version de git-review, de la plus récente à la première.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  {% include header.html %}
+
+  <main>
+    <section class="page-head">
+      <h1>Nouveautés</h1>
+      <p>Ce que chaque version apporte, de la plus récente à la première. Pour mettre à jour, relance la commande
+        d'installation ou télécharge le dernier paquet.</p>
+    </section>
+
+    <section class="page-body">
+      <nav class="toc" aria-label="Versions">
+        <span class="toc-label">Versions</span>
+        {%- for release in site.data.releases %}
+        <a href="#v{{ release.version }}">{{ release.version }}</a>
+        {%- endfor %}
+      </nav>
+
+      <ol class="releases">
+        {%- for release in site.data.releases %}
+        <li class="release{% unless release.headline %} patch{% endunless %}" id="v{{ release.version }}">
+          <div class="release-meta">
+            <a class="release-version" href="https://github.com/hodess/git-review-releases/releases/tag/v{{ release.version }}">{{ release.version }}</a>
+            <span class="release-date">{{ release.date }}</span>
+            {%- if forloop.first %}
+            <span class="release-latest">Dernière version</span>
+            {%- endif %}
+          </div>
+          <div>
+            <h2>{% if release.headline %}{{ release.headline }}{% else %}Version corrective{% endif %}</h2>
+            <ul>
+              {%- for change in release.changes %}
+              <li>{{ change }}</li>
+              {%- endfor %}
+            </ul>
+          </div>
+        </li>
+        {%- endfor %}
+      </ol>
+    </section>
+  </main>
+
+  {% include footer.html %}
+</body>
+</html>
