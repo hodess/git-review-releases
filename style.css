@@ -117,6 +117,8 @@ main > section,
 
 .brand {
   display: inline-flex;
+  flex-shrink: 0;
+  white-space: nowrap;
   align-items: center;
   gap: 10px;
   color: var(--ink);
@@ -846,4 +848,66 @@ kbd {
     gap: 4px 14px;
     font-size: 0.9375rem;
   }
+}
+
+/* The language switch of the header, on a page that exists in both languages */
+
+.lang-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.lang-switch a,
+.lang-switch span {
+  padding: 0.15em 0.55em;
+  border-radius: 6px;
+}
+
+.top-nav .lang-switch a {
+  color: var(--muted);
+}
+
+.top-nav .lang-switch a:hover {
+  color: var(--ink);
+}
+
+.lang-switch span[aria-current] {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* Security: commands and numbered steps inside a card */
+
+.topic pre {
+  margin: 0 0 1rem;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  overflow-x: auto;
+}
+
+.topic pre code {
+  font-size: 0.8125rem;
+}
+
+.topic ol.steps {
+  margin: 0 0 1rem;
+  padding-left: 1.4em;
+}
+
+.topic ol.steps li {
+  padding: 5px 0 5px 4px;
+  border-top: none;
+}
+
+.topic ol.steps li::before {
+  content: none;
+}
+
+.topic > p:last-child {
+  margin-bottom: 0;
 }

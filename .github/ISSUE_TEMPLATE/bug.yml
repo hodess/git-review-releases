@@ -1,0 +1,62 @@
+name: Bug
+description: Something in git-review does not work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. English or French, both are fine.
+
+        **A security problem?** Do not open a public issue: [report it privately](https://github.com/hodess/git-review-releases/security/advisories/new).
+  - type: input
+    id: version
+    attributes:
+      label: Version of git-review
+      description: "With the .deb package: `dpkg -s git-review | grep Version`. Otherwise, the version of the release you downloaded."
+      placeholder: "3.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Installed with
+      options:
+        - The .deb package
+        - The AppImage
+        - I don't know
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Linux distribution and desktop
+      placeholder: "Ubuntu 24.04, GNOME on Wayland"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a repository
+        2. Click on …
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages
+      description: What the app or the terminal printed, if anything. Remove anything private (paths, code, tokens).
+      render: text
