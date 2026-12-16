@@ -15,3 +15,16 @@ sans numéro (`git-review_amd64.deb`, `git-review_amd64.AppImage`) : les liens d
 dépôt.
 
 `install.sh` est le script de `curl -fsSL https://hodess.github.io/git-review-releases/install.sh | sh`.
+
+## Langues
+
+L'anglais est la langue par défaut du site : une page anglaise est à la racine, sa jumelle française dans `fr/`, sous
+le même nom (`security.html`, `fr/security.html`). Leur front matter porte `lang`, `alt` (l'autre langue, qui fait
+apparaître le sélecteur EN · FR de l'en-tête) et, dans `fr/`, `root: ../`. Les pages pas encore traduites restent en
+français, à la racine.
+
+## Retours
+
+Les formulaires d'issue (`.github/ISSUE_TEMPLATE/`) : « Bug » et « Idea », sans issue vide. Un problème de sécurité se
+signale en privé (Security ▸ Report a vulnerability).
+
