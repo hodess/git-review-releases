@@ -1,0 +1,132 @@
+---
+nav: security
+lang: en
+alt: fr/security.html
+---
+{%- assign dl = "https://github.com/hodess/git-review-releases/releases/latest/download/git-review" -%}
+{%- assign repo = "https://github.com/hodess/git-review-releases" -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security · git-review</title>
+  <meta name="description" content="The source code of git-review is not public. What the app sends over the network, what it writes on your machine, and how to check the files you install.">
+  <link rel="alternate" hreflang="fr" href="fr/security.html">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  {% include header.html %}
+
+  <main>
+    <section class="page-head">
+      <h1>Security</h1>
+      <p>The source code of git-review is not public. This page says what the app does on your machine, what it sends
+        over the network, and how to check the files you install.</p>
+    </section>
+
+    <section class="page-body">
+      <nav class="toc" aria-label="On this page">
+        <span class="toc-label">On this page</span>
+        <a href="#network">What leaves your machine</a>
+        <a href="#files">What it writes</a>
+        <a href="#check">Check a file</a>
+        <a href="#script">The install script</a>
+        <a href="#uninstall">Uninstall</a>
+        <a href="#report">Report a problem</a>
+      </nav>
+
+      <div class="topics">
+        <article class="topic" id="network">
+          <h2>What leaves your machine</h2>
+          <p>git-review has no server, no account, no telemetry and no update check: the app makes no network call
+            itself. It only starts programs already on your machine, with your own accounts.</p>
+          <ul>
+            <li><code>git</code>, for Fetch, Pull and Push, when you click them.</li>
+            <li><code>claude</code> (Claude Code), when you ask Claude something: a thread, a code review, a recap.
+              It runs on your Claude Code subscription and talks to Anthropic and to the MCP servers you set up in
+              Claude Code. The app also runs <code>claude mcp list</code> to show which of these servers answer.</li>
+            <li><code>gh</code> and <code>glab</code>, to read your merge requests, their pipelines and their review
+              threads. The app reads GitHub and GitLab; it posts nothing there.</li>
+            <li>The links you click (a merge request, a ticket) open in your browser.</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="files">
+          <h2>What it writes on your machine</h2>
+          <p>Outside your repositories, the app writes in three places, all in your home folder.</p>
+          <ul>
+            <li>Its data: the threads, labels and settings, in <code>~/.local/share/dev.hodess.gitreview/</code>
+              (an SQLite file, <code>git-review.sqlite</code>, and a few JSON files).</li>
+            <li>A launcher, <code>~/.local/bin/git-review-mcp</code>, rewritten at each start, so that Claude Code
+              starts the MCP server of the version installed. Claude Code uses it only if you plug it in yourself:
+              the app shows the <code>claude mcp add</code> command and never changes the configuration of Claude
+              Code.</li>
+            <li>The skill <code>/git-review-review</code>, in <code>~/.claude/skills/</code>, only when you click to
+              install it.</li>
+          </ul>
+          <p>In your repositories, it does only what you ask: stage, commit, apply a fix, create a worktree…</p>
+        </article>
+
+        <article class="topic" id="check">
+          <h2>Check a file</h2>
+          <p>Each package is published with its SHA-256 fingerprint: <a href="{{ dl }}_amd64.deb.sha256">.deb</a>,
+            <a href="{{ dl }}_amd64.AppImage.sha256">AppImage</a>. Put the two files in the same folder, then:</p>
+          <pre><code>sha256sum -c git-review_amd64.deb.sha256</code></pre>
+          <p><code>git-review_amd64.deb: OK</code> means the file is the one published. The packages are built by
+            a GitHub Actions workflow, on Ubuntu 22.04, and published in the
+            <a href="{{ repo }}/releases">releases of hodess/git-review-releases</a>, with their fingerprints.</p>
+        </article>
+
+        <article class="topic" id="script">
+          <h2>The install script</h2>
+          <p><code>curl -fsSL https://hodess.github.io/git-review-releases/install.sh | sh</code> installs or updates
+            git-review. <a href="install.sh">Read the script</a> before you run it; here is what it does.</p>
+          <ol class="steps">
+            <li>It checks that the machine runs Linux on x86_64, and that <code>sha256sum</code> is there.</li>
+            <li>It works in a temporary folder, deleted at the end.</li>
+            <li>With <code>apt</code>: it downloads <code>git-review_amd64.deb</code> and its fingerprint, checks it,
+              then runs <code>sudo apt-get install ./git-review_amd64.deb</code>. It is the only command run as
+              root.</li>
+            <li>Without <code>apt</code>: it downloads the AppImage and its fingerprint, checks it, and puts it in
+              <code>~/.local/bin/git-review</code>, with an icon and an entry in the menu of applications. No
+              <code>sudo</code>.</li>
+            <li>Nothing else: no service, no package repository, no change to your <code>PATH</code>.</li>
+          </ol>
+          <p>The script runs only once it is fully downloaded: a download cut halfway runs nothing. If a fingerprint
+            does not match, nothing is installed.</p>
+        </article>
+
+        <article class="topic" id="uninstall">
+          <h2>Uninstall</h2>
+          <p>The .deb package:</p>
+          <pre><code>sudo apt remove git-review</code></pre>
+          <p>The AppImage:</p>
+          <pre><code>rm ~/.local/bin/git-review ~/.local/share/applications/git-review.desktop \
+   ~/.local/share/icons/hicolor/scalable/apps/git-review.svg</code></pre>
+          <p>Then, to also remove what the app wrote:</p>
+          <pre><code>rm -r ~/.local/share/dev.hodess.gitreview ~/.local/bin/git-review-mcp
+rm -r ~/.claude/skills/git-review-review       # if you installed the skill
+claude mcp remove --scope user git-review       # if you plugged the server into Claude Code</code></pre>
+        </article>
+
+        <article class="topic" id="report">
+          <h2>Report a problem</h2>
+          <ul>
+            <li>A security problem: <a href="{{ repo }}/security/advisories/new">report it privately</a>, not in a
+              public issue.</li>
+            <li>A bug or an idea: <a href="{{ repo }}/issues/new/choose">open an issue</a>, in English or in
+              French.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  {% include footer.html %}
+</body>
+</html>

@@ -1,0 +1,29 @@
+name: Idea
+description: Something git-review should do, or do differently.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time. English or French, both are fine.
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need
+      description: The problem to solve, in your own review work, rather than the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How you do it today
+      description: With git-review, another tool, or by hand.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you have in mind
+      description: How it could look in the app, if you have an idea.
+  - type: input
+    id: version
+    attributes:
+      label: Version of git-review
+      placeholder: "3.0.0"

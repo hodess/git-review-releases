@@ -1,9 +1,42 @@
-{%- comment -%} The header of every page. `page.nav` names the page shown, to mark its link. {%- endcomment -%}
+{%- comment -%}
+The header of every page. `page.nav` names the page shown, to mark its link. `page.lang` is the language of the page,
+French when absent. `page.root` leads from the page to the root of the site (`../` for a page in `fr/`). `page.alt` is
+the same page in the other language: when it is set, the header offers to switch to it. English is the default
+language of the site: an English page lives at the root, its French twin under `fr/`. The pages not translated yet are
+still French, at the root.
+{%- endcomment -%}
+{%- assign root = page.root | default: "" -%}
+{%- assign home = root | default: "./" -%}
+{%- if page.lang == "en" -%}
+  {%- assign t_pages = "Site pages" -%}
+  {%- assign t_changelog = "Changelog" -%}
+  {%- assign t_security = "Security" -%}
+  {%- assign t_download = "Download" -%}
+  {%- assign t_language = "Language" -%}
+  {%- assign security = "security.html" -%}
+{%- else -%}
+  {%- assign t_pages = "Pages du site" -%}
+  {%- assign t_changelog = "Nouveautés" -%}
+  {%- assign t_security = "Sécurité" -%}
+  {%- assign t_download = "Télécharger" -%}
+  {%- assign t_language = "Langue" -%}
+  {%- assign security = "fr/security.html" -%}
+{%- endif -%}
 <header class="top">
-  <a class="brand" href="./"><img src="icon.svg" alt="" width="28" height="28">git-review</a>
-  <nav class="top-nav" aria-label="Pages du site">
-    <a href="documentation.html"{% if page.nav == "documentation" %} aria-current="page"{% endif %}>Documentation</a>
-    <a href="nouveautes.html"{% if page.nav == "nouveautes" %} aria-current="page"{% endif %}>Nouveautés</a>
-    <a class="top-cta" href="./#telecharger">Télécharger</a>
+  <a class="brand" href="{{ home }}"><img src="{{ root }}icon.svg" alt="" width="28" height="28">git-review</a>
+  <nav class="top-nav" aria-label="{{ t_pages }}">
+    <a href="{{ root }}documentation.html"{% if page.nav == "documentation" %} aria-current="page"{% endif %}>Documentation</a>
+    <a href="{{ root }}nouveautes.html"{% if page.nav == "nouveautes" %} aria-current="page"{% endif %}>{{ t_changelog }}</a>
+    <a href="{{ root }}{{ security }}"{% if page.nav == "security" %} aria-current="page"{% endif %}>{{ t_security }}</a>
+    {%- if page.alt %}
+    <span class="lang-switch" role="group" aria-label="{{ t_language }}">
+      {%- if page.lang == "en" -%}
+      <span aria-current="true">EN</span><a href="{{ page.alt }}" hreflang="fr" lang="fr" title="Français">FR</a>
+      {%- else -%}
+      <a href="{{ page.alt }}" hreflang="en" lang="en" title="English">EN</a><span aria-current="true">FR</span>
+      {%- endif -%}
+    </span>
+    {%- endif %}
+    <a class="top-cta" href="{{ home }}#telecharger">{{ t_download }}</a>
   </nav>
 </header>
