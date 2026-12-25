@@ -1,5 +1,38 @@
 # The versions shown on nouveautes.html, the newest first. A new version: add it at the top.
 # headline: one sentence that sums it up; changes: one short line each. A version without headline is a patch.
+- version: 4.0.0
+  date: 25 décembre 2026
+  headline: "Claude lit tes MR, prépare tes réponses aux relecteurs et pilote git-review depuis le terminal."
+  changes:
+    - "Une seule recherche dans la barre latérale, sur les onglets, les branches suivies et les merge requests."
+    - "« À relire » : les merge requests où l'on te demande une relecture, à côté des branches suivies."
+    - "Paramètres « MCP externes » : les serveurs MCP de Claude Code que Claude peut utiliser dans git-review."
+    - "Les serveurs MCP sont vérifiés en arrière-plan dès le lancement : la dernière liste s'affiche tout de suite, et un serveur choisi qui n'existe plus est signalé par son nom."
+    - "Contexte de la branche : des liens, des fichiers et des textes gardés avec la branche, pour Claude."
+    - "« + Contexte » à côté du modèle : on coche le contexte et les serveurs MCP de chaque question ; la question suivante d'un fil reprend les mêmes cases."
+    - "Un message sur deux sur un autre fond dans les fils, avec sa couleur dans les thèmes."
+    - "Sans dépôt ouvert, une page d'accueil vérifie Claude Code, gh et glab et aide à les installer ou à s'y connecter ; au premier lancement, elle propose aussi les premiers réglages et quatre labels pour commencer, puis continue de les résumer. La vérification est aussi dans Paramètres ▸ Outils externes."
+    - "Base de comparaison : une branche est comparée par défaut avec celle dont elle part, et « Comparer » a une barre avec recherche et une étoile pour choisir la base."
+    - "Le journal de Claude : sous chaque réponse, sous la dernière code review et sous le récap, ce qu'il a lu, cherché, demandé aux MCP, ses erreurs, sa durée et son coût (à activer dans Paramètres ▸ Claude)."
+    - "Templates de récap et de code review : la structure du récap et les points que la review vérifie, dans un .md que Claude remplit (Paramètres ▸ Templates)."
+    - "Ctrl+F dans la liste des fichiers la filtre par chemin."
+    - "Groupes de fichiers : des motifs de chemin rangent les fichiers (tests, code généré…) en groupes repliables, avec leur progression et « Tout marquer vu » ; un groupe ou un label peut être propre à un dépôt. Les paramètres proposent des groupes selon le dépôt et montrent les fichiers que les motifs trouvent."
+    - "Branches liées : relier des branches de plusieurs dépôts (l'app propose celles du même nom ou du même ticket), voir l'état de leur MR, partager du contexte et donner leur diff à Claude."
+    - "Claude Code pilote git-review depuis le terminal : labels, contexte de la branche, fichiers vus, branches suivies, récap, fils liés, et « ouvre la branche dans git-review » ; l'app se met à jour toute seule."
+    - "Relancer git-review ramène la fenêtre déjà ouverte au lieu d'en ouvrir une seconde."
+    - "Un long fichier modifié à plusieurs endroits n'apparaît plus entièrement modifié dans la diff."
+    - "Terminal : `é`, `è` et les autres lettres accentuées ne s'écrivent plus en plusieurs exemplaires."
+    - "Terminal : les couleurs trop pâles d'un programme, comme Claude Code en thème sombre, restent lisibles sur le thème clair."
+    - "Journal de Claude : la ligne résumée donne le contexte occupé (« ctx 18% ») au lieu du coût ; le coût, dans le détail, devient un « Coût estimé », car rien n'est débité avec un abonnement Claude."
+    - "Un fil s'ouvre sur son dernier message, dans le panneau comme agrandi."
+    - "Un fil résolu ou rejeté quitte les onglets des fils ; Ctrl+Z le remet à sa place."
+    - "Le trait d'un fil, dans la liste et dans le fil, et le contour de son onglet prennent sa couleur la plus importante : rouge pour un problème, orange quand il faut y revenir (Claude écrit, un correctif ou une réponse attend), vert quand c'est fini ou à lire (appliqué, résolu, réponse non lue), gris clair quand il n'est plus actif, gris foncé sinon."
+    - "Les étiquettes des fils ont des couleurs qui ont un sens : vert pour ce qui est fini, orange pour ce qui attend, rouge pour un problème, gris pour une information."
+    - "Le terminal reste ouvert ou fermé pour chaque branche, et garde sa hauteur : ouvert sur l'une, il ne s'ouvre pas sur les autres."
+    - "Réponses aux relecteurs : dans un fil d'une MR, Claude propose une réponse, directement modifiable et gardée pendant que tu l'écris, que tu envoies sur la MR d'un clic ; un bouton Copier au-dessus de chaque bloc de code."
+    - "Outils externes : chaque outil prêt dit ce qui marche (lire les MR, y répondre), et un jeton en lecture seule est signalé avec les solutions. Le compte de `glab` passe avant un `GITLAB_TOKEN` de l'environnement."
+    - "Les menus d'un fil s'affichent en entier, sans être coupés par le bord du fil."
+    - "Les fils d'une branche relue sur origin restent quand on crée sa branche locale ou son worktree."
 - version: 3.0.0
   date: 10 décembre 2026
   headline: Des paramètres qu'on retrouve, des onglets rangés par dépôt et un seul bouton pour répondre dans un fil.
