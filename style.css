@@ -578,6 +578,25 @@ main > section,
   font-size: 1.125rem;
 }
 
+.page-head .oneliner {
+  max-width: 760px;
+  margin: 28px 0 0;
+}
+
+.page-head .oneliner h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.25rem;
+}
+
+.page-head .oneliner p {
+  margin: 0 0 0.9rem;
+  font-size: 1rem;
+}
+
+.page-head .oneliner p:last-child {
+  margin-bottom: 0;
+}
+
 .page-body {
   display: grid;
   grid-template-columns: 210px minmax(0, 1fr);
