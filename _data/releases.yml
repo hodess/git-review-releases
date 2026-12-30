@@ -1,5 +1,10 @@
 # The versions shown on nouveautes.html, the newest first. A new version: add it at the top.
 # headline: one sentence that sums it up; changes: one short line each. A version without headline is a patch.
+- version: 4.0.1
+  date: 30 décembre 2026
+  changes:
+    - "Une réponse ou un commentaire commencé dans le code ne disparaît plus quand on quitte la fenêtre et qu'on y revient."
+    - "Une réponse commencée dans le code est gardée quand le fichier change, et se retrouve dans le panneau « Fils »."
 - version: 4.0.0
   date: 25 décembre 2026
   headline: "Claude lit tes MR, prépare tes réponses aux relecteurs et pilote git-review depuis le terminal."
